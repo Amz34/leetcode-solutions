@@ -1,0 +1,12 @@
+{
+  "question_id": "2198",
+  "frontend_id": "2076",
+  "slug": "process-restricted-friend-requests",
+  "title": "Process Restricted Friend Requests",
+  "difficulty": "Hard",
+  "tags": [
+    "Union-Find",
+    "Graph Theory"
+  ],
+  "date": "2026-11-29"
+}
