@@ -1,0 +1,13 @@
+{
+  "question_id": "1459",
+  "frontend_id": "1357",
+  "slug": "apply-discount-every-n-orders",
+  "title": "Apply Discount Every n Orders",
+  "difficulty": "Medium",
+  "tags": [
+    "Array",
+    "Hash Table",
+    "Design"
+  ],
+  "date": "2026-11-30"
+}
