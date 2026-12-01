@@ -1,0 +1,18 @@
+{
+  "question_id": "1307",
+  "frontend_id": "1201",
+  "slug": "ugly-number-iii",
+  "title": "Ugly Number III",
+  "difficulty": "Medium",
+  "tags": [
+    "Math",
+    "Binary Search",
+    "Combinatorics",
+    "Number Theory",
+    "Least Common Multiple",
+    "Euclidean Algorithm",
+    "Greatest Common Divisor",
+    "Inclusion-Exclusion Principle"
+  ],
+  "date": "2026-12-01"
+}
