@@ -1,0 +1,17 @@
+{
+  "question_id": "1308",
+  "frontend_id": "1202",
+  "slug": "smallest-string-with-swaps",
+  "title": "Smallest String With Swaps",
+  "difficulty": "Medium",
+  "tags": [
+    "Array",
+    "Hash Table",
+    "String",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Union-Find",
+    "Sorting"
+  ],
+  "date": "2026-12-02"
+}
