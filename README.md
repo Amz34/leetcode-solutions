@@ -19,10 +19,10 @@
 
 | Category | Metric | Status |
 |:---|:---|:---|
-| **Total Solved** | **39** | <img src="https://img.shields.io/badge/LeetCode-39%20Solved-blue?style=flat-square&logo=leetcode" /> |
+| **Total Solved** | **40** | <img src="https://img.shields.io/badge/LeetCode-40%20Solved-blue?style=flat-square&logo=leetcode" /> |
 | **Easy** | **11** | <img src="https://img.shields.io/badge/Easy-11-00B8A3?style=flat-square" /> |
 | **Medium** | **21** | <img src="https://img.shields.io/badge/Medium-21-FFC01E?style=flat-square" /> |
-| **Hard** | **7** | <img src="https://img.shields.io/badge/Hard-7-FF375F?style=flat-square" /> |
+| **Hard** | **8** | <img src="https://img.shields.io/badge/Hard-8-FF375F?style=flat-square" /> |
 | **Sync Engine** | Stealth Chromium Daemon | `Operational` (2h Interval + GitHub Actions) |
 
 ---
@@ -112,6 +112,7 @@
 | 0347 | [Top K Frequent Elements](https://leetcode.com/problems/top-k-frequent-elements/) | <img src="https://img.shields.io/badge/-Medium-FFC01E?style=flat-square" /> | [`Cpp`](./solutions/0347-top-k-frequent-elements/solution.cpp) · [`Python`](./solutions/0347-top-k-frequent-elements/solution.py) · [`Rust`](./solutions/0347-top-k-frequent-elements/solution.rs) | `Verified` |
 | 1201 | [Ugly Number III](https://leetcode.com/problems/ugly-number-iii/) | <img src="https://img.shields.io/badge/-Medium-FFC01E?style=flat-square" /> | [`Cpp`](./solutions/1201-ugly-number-iii/solution.cpp) · [`Python`](./solutions/1201-ugly-number-iii/solution.py) · [`Rust`](./solutions/1201-ugly-number-iii/solution.rs) | `Verified` |
 | 1202 | [Smallest String With Swaps](https://leetcode.com/problems/smallest-string-with-swaps/) | <img src="https://img.shields.io/badge/-Medium-FFC01E?style=flat-square" /> | [`Cpp`](./solutions/1202-smallest-string-with-swaps/solution.cpp) · [`Python`](./solutions/1202-smallest-string-with-swaps/solution.py) · [`Rust`](./solutions/1202-smallest-string-with-swaps/solution.rs) | `Verified` |
+| 1203 | [Sort Items by Groups Respecting Dependencies](https://leetcode.com/problems/sort-items-by-groups-respecting-dependencies/) | <img src="https://img.shields.io/badge/-Hard-FF375F?style=flat-square" /> | [`Cpp`](./solutions/1203-sort-items-by-groups-respecting-dependencies/solution.cpp) · [`Python`](./solutions/1203-sort-items-by-groups-respecting-dependencies/solution.py) · [`Rust`](./solutions/1203-sort-items-by-groups-respecting-dependencies/solution.rs) | `Verified` |
 | 1267 | [Count Servers that Communicate](https://leetcode.com/problems/count-servers-that-communicate/) | <img src="https://img.shields.io/badge/-Medium-FFC01E?style=flat-square" /> | [`Cpp`](./solutions/1267-count-servers-that-communicate/solution.cpp) · [`Python`](./solutions/1267-count-servers-that-communicate/solution.py) · [`Rust`](./solutions/1267-count-servers-that-communicate/solution.rs) | `14 ms` |
 | 1352 | [Product of the Last K Numbers](https://leetcode.com/problems/product-of-the-last-k-numbers/) | <img src="https://img.shields.io/badge/-Medium-FFC01E?style=flat-square" /> | [`Cpp`](./solutions/1352-product-of-the-last-k-numbers/solution.cpp) · [`Python`](./solutions/1352-product-of-the-last-k-numbers/solution.py) · [`Rust`](./solutions/1352-product-of-the-last-k-numbers/solution.rs) | `Verified` |
 | 1357 | [Apply Discount Every n Orders](https://leetcode.com/problems/apply-discount-every-n-orders/) | <img src="https://img.shields.io/badge/-Medium-FFC01E?style=flat-square" /> | [`Cpp`](./solutions/1357-apply-discount-every-n-orders/solution.cpp) · [`Python`](./solutions/1357-apply-discount-every-n-orders/solution.py) · [`Rust`](./solutions/1357-apply-discount-every-n-orders/solution.rs) | `Verified` |
