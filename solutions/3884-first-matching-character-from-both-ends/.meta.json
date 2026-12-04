@@ -1,0 +1,12 @@
+{
+  "question_id": "4264",
+  "frontend_id": "3884",
+  "slug": "first-matching-character-from-both-ends",
+  "title": "First Matching Character From Both Ends",
+  "difficulty": "Easy",
+  "tags": [
+    "Two Pointers",
+    "String"
+  ],
+  "date": "2026-12-04"
+}
