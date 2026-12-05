@@ -19,9 +19,9 @@
 
 | Category | Metric | Status |
 |:---|:---|:---|
-| **Total Solved** | **41** | <img src="https://img.shields.io/badge/LeetCode-41%20Solved-blue?style=flat-square&logo=leetcode" /> |
+| **Total Solved** | **42** | <img src="https://img.shields.io/badge/LeetCode-42%20Solved-blue?style=flat-square&logo=leetcode" /> |
 | **Easy** | **12** | <img src="https://img.shields.io/badge/Easy-12-00B8A3?style=flat-square" /> |
-| **Medium** | **21** | <img src="https://img.shields.io/badge/Medium-21-FFC01E?style=flat-square" /> |
+| **Medium** | **22** | <img src="https://img.shields.io/badge/Medium-22-FFC01E?style=flat-square" /> |
 | **Hard** | **8** | <img src="https://img.shields.io/badge/Hard-8-FF375F?style=flat-square" /> |
 | **Sync Engine** | Stealth Chromium Daemon | `Operational` (2h Interval + GitHub Actions) |
 
@@ -131,6 +131,7 @@
 | 3364 | [Minimum Positive Sum Subarray ](https://leetcode.com/problems/minimum-positive-sum-subarray/) | <img src="https://img.shields.io/badge/-Easy-00B8A3?style=flat-square" /> | [`Cpp`](./solutions/3364-minimum-positive-sum-subarray/solution.cpp) · [`Python`](./solutions/3364-minimum-positive-sum-subarray/solution.py) · [`Rust`](./solutions/3364-minimum-positive-sum-subarray/solution.rs) | `Verified` |
 | 3411 | [Maximum Subarray With Equal Products](https://leetcode.com/problems/maximum-subarray-with-equal-products/) | <img src="https://img.shields.io/badge/-Easy-00B8A3?style=flat-square" /> | [`Cpp`](./solutions/3411-maximum-subarray-with-equal-products/solution.cpp) · [`Python`](./solutions/3411-maximum-subarray-with-equal-products/solution.py) · [`Rust`](./solutions/3411-maximum-subarray-with-equal-products/solution.rs) | `Verified` |
 | 3420 | [Count Non-Decreasing Subarrays After K Operations](https://leetcode.com/problems/count-non-decreasing-subarrays-after-k-operations/) | <img src="https://img.shields.io/badge/-Hard-FF375F?style=flat-square" /> | [`Cpp`](./solutions/3420-count-non-decreasing-subarrays-after-k-operations/solution.cpp) · [`Python`](./solutions/3420-count-non-decreasing-subarrays-after-k-operations/solution.py) · [`Rust`](./solutions/3420-count-non-decreasing-subarrays-after-k-operations/solution.rs) | `Verified` |
+| 3561 | [Resulting String After Adjacent Removals](https://leetcode.com/problems/resulting-string-after-adjacent-removals/) | <img src="https://img.shields.io/badge/-Medium-FFC01E?style=flat-square" /> | [`Cpp`](./solutions/3561-resulting-string-after-adjacent-removals/solution.cpp) · [`Python`](./solutions/3561-resulting-string-after-adjacent-removals/solution.py) · [`Rust`](./solutions/3561-resulting-string-after-adjacent-removals/solution.rs) | `Verified` |
 | 3693 | [Climbing Stairs II](https://leetcode.com/problems/climbing-stairs-ii/) | <img src="https://img.shields.io/badge/-Medium-FFC01E?style=flat-square" /> | [`Cpp`](./solutions/3693-climbing-stairs-ii/solution.cpp) · [`Python`](./solutions/3693-climbing-stairs-ii/solution.py) · [`Rust`](./solutions/3693-climbing-stairs-ii/solution.rs) | `Verified` |
 | 3789 | [Minimum Cost to Acquire Required Items](https://leetcode.com/problems/minimum-cost-to-acquire-required-items/) | <img src="https://img.shields.io/badge/-Medium-FFC01E?style=flat-square" /> | [`Cpp`](./solutions/3789-minimum-cost-to-acquire-required-items/solution.cpp) · [`Python`](./solutions/3789-minimum-cost-to-acquire-required-items/solution.py) · [`Rust`](./solutions/3789-minimum-cost-to-acquire-required-items/solution.rs) | `Verified` |
 | 3884 | [First Matching Character From Both Ends](https://leetcode.com/problems/first-matching-character-from-both-ends/) | <img src="https://img.shields.io/badge/-Easy-00B8A3?style=flat-square" /> | [`Cpp`](./solutions/3884-first-matching-character-from-both-ends/solution.cpp) · [`Python`](./solutions/3884-first-matching-character-from-both-ends/solution.py) · [`Rust`](./solutions/3884-first-matching-character-from-both-ends/solution.rs) | `Verified` |
