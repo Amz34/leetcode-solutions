@@ -1,0 +1,16 @@
+{
+  "question_id": "2201",
+  "frontend_id": "2097",
+  "slug": "valid-arrangement-of-pairs",
+  "title": "Valid Arrangement of Pairs",
+  "difficulty": "Hard",
+  "tags": [
+    "Array",
+    "Depth-First Search",
+    "Graph Theory",
+    "Eulerian Circuit",
+    "Eulerian Path",
+    "Semi-Eulerian Graph"
+  ],
+  "date": "2026-12-06"
+}
