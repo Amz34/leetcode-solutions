@@ -1,0 +1,13 @@
+{
+  "question_id": "2191",
+  "frontend_id": "2086",
+  "slug": "minimum-number-of-food-buckets-to-feed-the-hamsters",
+  "title": "Minimum Number of Food Buckets to Feed the Hamsters",
+  "difficulty": "Medium",
+  "tags": [
+    "String",
+    "Dynamic Programming",
+    "Greedy"
+  ],
+  "date": "2026-12-07"
+}
