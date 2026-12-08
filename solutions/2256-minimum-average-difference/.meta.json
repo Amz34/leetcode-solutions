@@ -1,0 +1,12 @@
+{
+  "question_id": "2342",
+  "frontend_id": "2256",
+  "slug": "minimum-average-difference",
+  "title": "Minimum Average Difference",
+  "difficulty": "Medium",
+  "tags": [
+    "Array",
+    "Prefix Sum"
+  ],
+  "date": "2026-12-08"
+}
