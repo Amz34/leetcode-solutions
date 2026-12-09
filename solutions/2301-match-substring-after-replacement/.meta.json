@@ -1,0 +1,14 @@
+{
+  "question_id": "2393",
+  "frontend_id": "2301",
+  "slug": "match-substring-after-replacement",
+  "title": "Match Substring After Replacement",
+  "difficulty": "Hard",
+  "tags": [
+    "Array",
+    "Hash Table",
+    "String",
+    "String Matching"
+  ],
+  "date": "2026-12-09"
+}
