@@ -19,9 +19,9 @@
 
 | Category | Metric | Status |
 |:---|:---|:---|
-| **Total Solved** | **46** | <img src="https://img.shields.io/badge/LeetCode-46%20Solved-blue?style=flat-square&logo=leetcode" /> |
+| **Total Solved** | **47** | <img src="https://img.shields.io/badge/LeetCode-47%20Solved-blue?style=flat-square&logo=leetcode" /> |
 | **Easy** | **12** | <img src="https://img.shields.io/badge/Easy-12-00B8A3?style=flat-square" /> |
-| **Medium** | **24** | <img src="https://img.shields.io/badge/Medium-24-FFC01E?style=flat-square" /> |
+| **Medium** | **25** | <img src="https://img.shields.io/badge/Medium-25-FFC01E?style=flat-square" /> |
 | **Hard** | **10** | <img src="https://img.shields.io/badge/Hard-10-FF375F?style=flat-square" /> |
 | **Sync Engine** | Stealth Chromium Daemon | `Operational` (2h Interval + GitHub Actions) |
 
@@ -124,6 +124,7 @@
 | 2124 | [Check if All A's Appears Before All B's](https://leetcode.com/problems/check-if-all-as-appears-before-all-bs/) | <img src="https://img.shields.io/badge/-Easy-00B8A3?style=flat-square" /> | [`Cpp`](./solutions/2124-check-if-all-as-appears-before-all-bs/solution.cpp) · [`Python`](./solutions/2124-check-if-all-as-appears-before-all-bs/solution.py) · [`Rust`](./solutions/2124-check-if-all-as-appears-before-all-bs/solution.rs) | `Verified` |
 | 2243 | [Calculate Digit Sum of a String](https://leetcode.com/problems/calculate-digit-sum-of-a-string/) | <img src="https://img.shields.io/badge/-Easy-00B8A3?style=flat-square" /> | [`Cpp`](./solutions/2243-calculate-digit-sum-of-a-string/solution.cpp) · [`Python`](./solutions/2243-calculate-digit-sum-of-a-string/solution.py) · [`Rust`](./solutions/2243-calculate-digit-sum-of-a-string/solution.rs) | `Verified` |
 | 2256 | [Minimum Average Difference](https://leetcode.com/problems/minimum-average-difference/) | <img src="https://img.shields.io/badge/-Medium-FFC01E?style=flat-square" /> | [`Cpp`](./solutions/2256-minimum-average-difference/solution.cpp) · [`Python`](./solutions/2256-minimum-average-difference/solution.py) · [`Rust`](./solutions/2256-minimum-average-difference/solution.rs) | `Verified` |
+| 2295 | [Replace Elements in an Array](https://leetcode.com/problems/replace-elements-in-an-array/) | <img src="https://img.shields.io/badge/-Medium-FFC01E?style=flat-square" /> | [`Cpp`](./solutions/2295-replace-elements-in-an-array/solution.cpp) · [`Python`](./solutions/2295-replace-elements-in-an-array/solution.py) · [`Rust`](./solutions/2295-replace-elements-in-an-array/solution.rs) | `Verified` |
 | 2301 | [Match Substring After Replacement](https://leetcode.com/problems/match-substring-after-replacement/) | <img src="https://img.shields.io/badge/-Hard-FF375F?style=flat-square" /> | [`Cpp`](./solutions/2301-match-substring-after-replacement/solution.cpp) · [`Python`](./solutions/2301-match-substring-after-replacement/solution.py) · [`Rust`](./solutions/2301-match-substring-after-replacement/solution.rs) | `Verified` |
 | 2567 | [Minimum Score by Changing Two Elements](https://leetcode.com/problems/minimum-score-by-changing-two-elements/) | <img src="https://img.shields.io/badge/-Medium-FFC01E?style=flat-square" /> | [`Cpp`](./solutions/2567-minimum-score-by-changing-two-elements/solution.cpp) · [`Python`](./solutions/2567-minimum-score-by-changing-two-elements/solution.py) · [`Rust`](./solutions/2567-minimum-score-by-changing-two-elements/solution.rs) | `Verified` |
 | 2911 | [Minimum Changes to Make K Semi-palindromes](https://leetcode.com/problems/minimum-changes-to-make-k-semi-palindromes/) | <img src="https://img.shields.io/badge/-Hard-FF375F?style=flat-square" /> | [`Cpp`](./solutions/2911-minimum-changes-to-make-k-semi-palindromes/solution.cpp) · [`Python`](./solutions/2911-minimum-changes-to-make-k-semi-palindromes/solution.py) · [`Rust`](./solutions/2911-minimum-changes-to-make-k-semi-palindromes/solution.rs) | `Verified` |
