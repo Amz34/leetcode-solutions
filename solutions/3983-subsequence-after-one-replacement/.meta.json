@@ -1,0 +1,12 @@
+{
+  "question_id": "4346",
+  "frontend_id": "3983",
+  "slug": "subsequence-after-one-replacement",
+  "title": "Subsequence After One Replacement",
+  "difficulty": "Medium",
+  "tags": [
+    "Two Pointers",
+    "String"
+  ],
+  "date": "2026-12-11"
+}
