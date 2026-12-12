@@ -1,0 +1,14 @@
+{
+  "question_id": "4101",
+  "frontend_id": "3732",
+  "slug": "maximum-product-of-three-elements-after-one-replacement",
+  "title": "Maximum Product of Three Elements After One Replacement",
+  "difficulty": "Medium",
+  "tags": [
+    "Array",
+    "Math",
+    "Greedy",
+    "Sorting"
+  ],
+  "date": "2026-12-12"
+}
