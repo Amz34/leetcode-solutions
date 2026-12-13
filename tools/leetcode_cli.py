@@ -70,16 +70,19 @@ def load_credentials():
 
     if not session or not csrf:
         for p in CONFIG_PATHS:
-            if p.exists():
-                try:
-                    with open(p, "r", encoding="utf-8") as f:
-                        data = json.load(f)
-                        session = session or data.get("session")
-                        csrf = csrf or data.get("csrf_token")
-                        username = username or data.get("username")
-                        break
-                except Exception:
-                    pass
+            try:
+                if not p.exists():
+                    continue
+                with open(p, "r", encoding="utf-8") as f:
+                    data = json.load(f)
+                    session = session or data.get("session")
+                    csrf = csrf or data.get("csrf_token")
+                    username = username or data.get("username")
+                    break
+            except OSError:
+                pass
+            except Exception:
+                pass
 
     return {
         "session": session,
