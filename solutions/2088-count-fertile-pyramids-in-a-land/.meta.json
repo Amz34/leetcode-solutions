@@ -1,0 +1,13 @@
+{
+  "question_id": "2193",
+  "frontend_id": "2088",
+  "slug": "count-fertile-pyramids-in-a-land",
+  "title": "Count Fertile Pyramids in a Land",
+  "difficulty": "Hard",
+  "tags": [
+    "Array",
+    "Dynamic Programming",
+    "Matrix"
+  ],
+  "date": "2026-12-14"
+}
