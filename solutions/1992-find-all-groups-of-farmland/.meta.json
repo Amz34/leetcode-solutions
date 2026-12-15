@@ -1,0 +1,14 @@
+{
+  "question_id": "2103",
+  "frontend_id": "1992",
+  "slug": "find-all-groups-of-farmland",
+  "title": "Find All Groups of Farmland",
+  "difficulty": "Medium",
+  "tags": [
+    "Array",
+    "Depth-First Search",
+    "Breadth-First Search",
+    "Matrix"
+  ],
+  "date": "2026-12-15"
+}
