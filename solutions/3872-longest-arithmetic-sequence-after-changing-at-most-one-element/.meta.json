@@ -1,0 +1,12 @@
+{
+  "question_id": "4230",
+  "frontend_id": "3872",
+  "slug": "longest-arithmetic-sequence-after-changing-at-most-one-element",
+  "title": "Longest Arithmetic Sequence After Changing At Most One Element",
+  "difficulty": "Medium",
+  "tags": [
+    "Array",
+    "Enumeration"
+  ],
+  "date": "2026-12-17"
+}
