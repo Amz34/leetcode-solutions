@@ -19,10 +19,10 @@
 
 | Category | Metric | Status |
 |:---|:---|:---|
-| **Total Solved** | **54** | <img src="https://img.shields.io/badge/LeetCode-54%20Solved-blue?style=flat-square&logo=leetcode" /> |
+| **Total Solved** | **55** | <img src="https://img.shields.io/badge/LeetCode-55%20Solved-blue?style=flat-square&logo=leetcode" /> |
 | **Easy** | **13** | <img src="https://img.shields.io/badge/Easy-13-00B8A3?style=flat-square" /> |
 | **Medium** | **30** | <img src="https://img.shields.io/badge/Medium-30-FFC01E?style=flat-square" /> |
-| **Hard** | **11** | <img src="https://img.shields.io/badge/Hard-11-FF375F?style=flat-square" /> |
+| **Hard** | **12** | <img src="https://img.shields.io/badge/Hard-12-FF375F?style=flat-square" /> |
 | **Sync Engine** | Stealth Chromium Daemon | `Operational` (2h Interval + GitHub Actions) |
 
 ---
@@ -139,6 +139,7 @@
 | 3364 | [Minimum Positive Sum Subarray ](https://leetcode.com/problems/minimum-positive-sum-subarray/) | <img src="https://img.shields.io/badge/-Easy-00B8A3?style=flat-square" /> | [`Cpp`](./solutions/3364-minimum-positive-sum-subarray/solution.cpp) · [`Python`](./solutions/3364-minimum-positive-sum-subarray/solution.py) · [`Rust`](./solutions/3364-minimum-positive-sum-subarray/solution.rs) | `Verified` |
 | 3411 | [Maximum Subarray With Equal Products](https://leetcode.com/problems/maximum-subarray-with-equal-products/) | <img src="https://img.shields.io/badge/-Easy-00B8A3?style=flat-square" /> | [`Cpp`](./solutions/3411-maximum-subarray-with-equal-products/solution.cpp) · [`Python`](./solutions/3411-maximum-subarray-with-equal-products/solution.py) · [`Rust`](./solutions/3411-maximum-subarray-with-equal-products/solution.rs) | `Verified` |
 | 3420 | [Count Non-Decreasing Subarrays After K Operations](https://leetcode.com/problems/count-non-decreasing-subarrays-after-k-operations/) | <img src="https://img.shields.io/badge/-Hard-FF375F?style=flat-square" /> | [`Cpp`](./solutions/3420-count-non-decreasing-subarrays-after-k-operations/solution.cpp) · [`Python`](./solutions/3420-count-non-decreasing-subarrays-after-k-operations/solution.py) · [`Rust`](./solutions/3420-count-non-decreasing-subarrays-after-k-operations/solution.rs) | `Verified` |
+| 3500 | [Minimum Cost to Divide Array Into Subarrays](https://leetcode.com/problems/minimum-cost-to-divide-array-into-subarrays/) | <img src="https://img.shields.io/badge/-Hard-FF375F?style=flat-square" /> | [`Cpp`](./solutions/3500-minimum-cost-to-divide-array-into-subarrays/solution.cpp) · [`Python`](./solutions/3500-minimum-cost-to-divide-array-into-subarrays/solution.py) · [`Rust`](./solutions/3500-minimum-cost-to-divide-array-into-subarrays/solution.rs) | `Verified` |
 | 3561 | [Resulting String After Adjacent Removals](https://leetcode.com/problems/resulting-string-after-adjacent-removals/) | <img src="https://img.shields.io/badge/-Medium-FFC01E?style=flat-square" /> | [`Cpp`](./solutions/3561-resulting-string-after-adjacent-removals/solution.cpp) · [`Python`](./solutions/3561-resulting-string-after-adjacent-removals/solution.py) · [`Rust`](./solutions/3561-resulting-string-after-adjacent-removals/solution.rs) | `Verified` |
 | 3693 | [Climbing Stairs II](https://leetcode.com/problems/climbing-stairs-ii/) | <img src="https://img.shields.io/badge/-Medium-FFC01E?style=flat-square" /> | [`Cpp`](./solutions/3693-climbing-stairs-ii/solution.cpp) · [`Python`](./solutions/3693-climbing-stairs-ii/solution.py) · [`Rust`](./solutions/3693-climbing-stairs-ii/solution.rs) | `Verified` |
 | 3732 | [Maximum Product of Three Elements After One Replacement](https://leetcode.com/problems/maximum-product-of-three-elements-after-one-replacement/) | <img src="https://img.shields.io/badge/-Medium-FFC01E?style=flat-square" /> | [`Cpp`](./solutions/3732-maximum-product-of-three-elements-after-one-replacement/solution.cpp) · [`Python`](./solutions/3732-maximum-product-of-three-elements-after-one-replacement/solution.py) · [`Rust`](./solutions/3732-maximum-product-of-three-elements-after-one-replacement/solution.rs) | `Verified` |
