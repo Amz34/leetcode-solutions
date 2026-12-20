@@ -19,9 +19,9 @@
 
 | Category | Metric | Status |
 |:---|:---|:---|
-| **Total Solved** | **56** | <img src="https://img.shields.io/badge/LeetCode-56%20Solved-blue?style=flat-square&logo=leetcode" /> |
+| **Total Solved** | **57** | <img src="https://img.shields.io/badge/LeetCode-57%20Solved-blue?style=flat-square&logo=leetcode" /> |
 | **Easy** | **14** | <img src="https://img.shields.io/badge/Easy-14-00B8A3?style=flat-square" /> |
-| **Medium** | **30** | <img src="https://img.shields.io/badge/Medium-30-FFC01E?style=flat-square" /> |
+| **Medium** | **31** | <img src="https://img.shields.io/badge/Medium-31-FFC01E?style=flat-square" /> |
 | **Hard** | **12** | <img src="https://img.shields.io/badge/Hard-12-FF375F?style=flat-square" /> |
 | **Sync Engine** | Stealth Chromium Daemon | `Operational` (2h Interval + GitHub Actions) |
 
@@ -125,6 +125,7 @@
 | 2086 | [Minimum Number of Food Buckets to Feed the Hamsters](https://leetcode.com/problems/minimum-number-of-food-buckets-to-feed-the-hamsters/) | <img src="https://img.shields.io/badge/-Medium-FFC01E?style=flat-square" /> | [`Cpp`](./solutions/2086-minimum-number-of-food-buckets-to-feed-the-hamsters/solution.cpp) · [`Python`](./solutions/2086-minimum-number-of-food-buckets-to-feed-the-hamsters/solution.py) · [`Rust`](./solutions/2086-minimum-number-of-food-buckets-to-feed-the-hamsters/solution.rs) | `Verified` |
 | 2088 | [Count Fertile Pyramids in a Land](https://leetcode.com/problems/count-fertile-pyramids-in-a-land/) | <img src="https://img.shields.io/badge/-Hard-FF375F?style=flat-square" /> | [`Cpp`](./solutions/2088-count-fertile-pyramids-in-a-land/solution.cpp) · [`Python`](./solutions/2088-count-fertile-pyramids-in-a-land/solution.py) · [`Rust`](./solutions/2088-count-fertile-pyramids-in-a-land/solution.rs) | `Verified` |
 | 2097 | [Valid Arrangement of Pairs](https://leetcode.com/problems/valid-arrangement-of-pairs/) | <img src="https://img.shields.io/badge/-Hard-FF375F?style=flat-square" /> | [`Cpp`](./solutions/2097-valid-arrangement-of-pairs/solution.cpp) · [`Python`](./solutions/2097-valid-arrangement-of-pairs/solution.py) · [`Rust`](./solutions/2097-valid-arrangement-of-pairs/solution.rs) | `Verified` |
+| 2104 | [Sum of Subarray Ranges](https://leetcode.com/problems/sum-of-subarray-ranges/) | <img src="https://img.shields.io/badge/-Medium-FFC01E?style=flat-square" /> | [`Cpp`](./solutions/2104-sum-of-subarray-ranges/solution.cpp) · [`Python`](./solutions/2104-sum-of-subarray-ranges/solution.py) · [`Rust`](./solutions/2104-sum-of-subarray-ranges/solution.rs) | `Verified` |
 | 2124 | [Check if All A's Appears Before All B's](https://leetcode.com/problems/check-if-all-as-appears-before-all-bs/) | <img src="https://img.shields.io/badge/-Easy-00B8A3?style=flat-square" /> | [`Cpp`](./solutions/2124-check-if-all-as-appears-before-all-bs/solution.cpp) · [`Python`](./solutions/2124-check-if-all-as-appears-before-all-bs/solution.py) · [`Rust`](./solutions/2124-check-if-all-as-appears-before-all-bs/solution.rs) | `Verified` |
 | 2243 | [Calculate Digit Sum of a String](https://leetcode.com/problems/calculate-digit-sum-of-a-string/) | <img src="https://img.shields.io/badge/-Easy-00B8A3?style=flat-square" /> | [`Cpp`](./solutions/2243-calculate-digit-sum-of-a-string/solution.cpp) · [`Python`](./solutions/2243-calculate-digit-sum-of-a-string/solution.py) · [`Rust`](./solutions/2243-calculate-digit-sum-of-a-string/solution.rs) | `Verified` |
 | 2256 | [Minimum Average Difference](https://leetcode.com/problems/minimum-average-difference/) | <img src="https://img.shields.io/badge/-Medium-FFC01E?style=flat-square" /> | [`Cpp`](./solutions/2256-minimum-average-difference/solution.cpp) · [`Python`](./solutions/2256-minimum-average-difference/solution.py) · [`Rust`](./solutions/2256-minimum-average-difference/solution.rs) | `Verified` |

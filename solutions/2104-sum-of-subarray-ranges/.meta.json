@@ -1,0 +1,13 @@
+{
+  "question_id": "2227",
+  "frontend_id": "2104",
+  "slug": "sum-of-subarray-ranges",
+  "title": "Sum of Subarray Ranges",
+  "difficulty": "Medium",
+  "tags": [
+    "Array",
+    "Stack",
+    "Monotonic Stack"
+  ],
+  "date": "2026-12-20"
+}
