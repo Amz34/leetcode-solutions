@@ -93,6 +93,15 @@ def emit_event(
     except Exception:
         pass
 
+    # Direct fail-open Notion sync (works even when n8n workflow stays inactive)
+    notion_res = None
+    if post_fn is None and event_type in ("potd_dispatched", "submissions_synced", "session_expired"):
+        try:
+            import notion_leetcode_sync
+            notion_res = notion_leetcode_sync.upsert_leetcode_event(event)
+        except Exception:
+            notion_res = {"ok": False, "error": "notion_direct_exception"}
+
     sender = post_fn or _post_json
     ok = False
     detail = ""
@@ -124,6 +133,7 @@ def emit_event(
         "event_id": event["event_id"],
         "detail": detail,
         "queued_dlq": queued_dlq,
+        "notion": notion_res,
     }
 
 
