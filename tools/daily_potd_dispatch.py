@@ -224,6 +224,19 @@ def run_daily_dispatch():
 ⚡ <i>Ready to solve in your IDE (Python, Rust, C++)!</i>"""
     send_telegram(tele_msg)
     print("📱 Telegram briefing dispatched to @AzGem_Bot!")
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import leetcode_event_bus
+        leetcode_event_bus.emit_event(
+            "potd_dispatched",
+            slug,
+            {"title": title, "slug": slug, "difficulty": diff, "date": date_str, "folder": folder_name},
+            triage_category="enhancement",
+            triage_state="ready-for-human",
+            day_iso=date_str,
+        )
+    except Exception:
+        pass
     return 0
 
 if __name__ == "__main__":

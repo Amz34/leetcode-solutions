@@ -9,12 +9,19 @@ extract accepted submissions, format solutions, and push to GitHub.
 Author: Amz34 / Antigravity
 """
 
+import base64
+import fcntl
 import os
 import sys
 import json
 import time
 import subprocess
 from pathlib import Path
+
+ALERT_STATE_FILE = Path("/home/ubuntu/ops/state/leetcode_sync_alerts.json")
+LOCK_FILE = Path("/tmp/headless_chromium_sync.lock")
+EXPIRY_WARN_HOURS = 48
+ALERT_COOLDOWN_SEC = 86400  # 24h dedup
 
 # Paths
 REPO_DIR = Path(__file__).resolve().parent.parent
@@ -72,6 +79,51 @@ def load_config():
     with open(CONFIG_FILE, "r", encoding="utf-8") as f:
         return json.load(f)
 
+def _send_dedup_alert(key: str, html_text: str, cooldown_sec: int = ALERT_COOLDOWN_SEC) -> None:
+    now = time.time()
+    state = {}
+    try:
+        if ALERT_STATE_FILE.exists():
+            state = json.loads(ALERT_STATE_FILE.read_text(encoding="utf-8"))
+    except Exception:
+        state = {}
+    if now - float(state.get(key, 0)) < cooldown_sec:
+        return
+    if send_telegram(html_text):
+        state[key] = now
+        try:
+            ALERT_STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
+            tmp = ALERT_STATE_FILE.with_suffix(".tmp")
+            tmp.write_text(json.dumps(state, indent=2), encoding="utf-8")
+            tmp.replace(ALERT_STATE_FILE)
+        except Exception:
+            pass
+
+
+def check_session_expiry_alert(session_jwt: str) -> None:
+    """Decode JWT expiry locally (no secret logged) and warn if <48h remain."""
+    try:
+        parts = session_jwt.split(".")
+        if len(parts) < 2:
+            return
+        payload_b64 = parts[1] + "=" * (-len(parts[1]) % 4)
+        payload = json.loads(base64.urlsafe_b64decode(payload_b64).decode("utf-8"))
+        refreshed_at = float(payload.get("refreshed_at", 0))
+        expiry_dur = float(payload.get("_session_expiry", 0))
+        if refreshed_at <= 0 or expiry_dur <= 0:
+            return
+        hours_left = ((refreshed_at + expiry_dur) - time.time()) / 3600.0
+        if hours_left <= EXPIRY_WARN_HOURS:
+            _send_dedup_alert(
+                "expiry_warn",
+                f"🟡 <b>LeetCode Session Expiring Soon</b>\n"
+                f"Account: <code>@amz34</code> | Remaining: <b>{max(0.0, hours_left):.1f}h</b>\n"
+                f"Refresh <code>{CONFIG_FILE}</code> before expiry.",
+            )
+    except Exception:
+        pass
+
+
 def save_refreshed_cookies(config: dict, cookies: list[dict]) -> None:
     """Persist rotated LEETCODE_SESSION / csrftoken cookies and sync GH Actions secrets."""
     cookie_map = {c.get("name"): c.get("value", "") for c in cookies}
@@ -88,17 +140,35 @@ def save_refreshed_cookies(config: dict, cookies: list[dict]) -> None:
     print(f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] 🔄 Persisted refreshed LeetCode cookies to {CONFIG_FILE}")
 
     for secret_name, secret_val in (("LEETCODE_SESSION", new_session), ("LEETCODE_CSRF_TOKEN", new_csrf)):
-        try:
-            subprocess.run(
-                ["gh", "secret", "set", secret_name, "-R", "Amz34/leetcode-solutions"],
-                input=secret_val,
-                text=True,
-                capture_output=True,
-                timeout=15,
-                check=False,
+        synced = False
+        last_err = ""
+        for attempt in (1, 2):
+            try:
+                res = subprocess.run(
+                    ["gh", "secret", "set", secret_name, "-R", "Amz34/leetcode-solutions"],
+                    input=secret_val,
+                    text=True,
+                    capture_output=True,
+                    timeout=15,
+                    check=False,
+                )
+                if res.returncode == 0:
+                    synced = True
+                    break
+                last_err = (res.stderr or f"rc={res.returncode}").strip()[:120]
+            except Exception as exc:
+                last_err = str(exc)[:120]
+            if attempt == 1:
+                time.sleep(2)
+        if not synced:
+            print(f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] ⚠️ Failed to sync GH secret {secret_name}: {last_err}")
+            _send_dedup_alert(
+                f"gh_secret_fail_{secret_name}",
+                f"🔴 <b>LeetCode GH Secret Parity Drift</b>\n"
+                f"Secret: <code>{secret_name}</code> on <code>Amz34/leetcode-solutions</code>\n"
+                f"Error: <code>{last_err}</code>",
+                cooldown_sec=21600,
             )
-        except Exception:
-            pass
 
 
 def run_headless_sync():
@@ -187,11 +257,30 @@ def run_headless_sync():
             user_status = data.get("userStatus") or {}
             if not user_status.get("isSignedIn"):
                 print(f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] ❌ LeetCode session expired or invalid (isSignedIn=False). Refresh {CONFIG_FILE}.")
+                _send_dedup_alert(
+                    "session_expired",
+                    f"🔴 <b>LeetCode Session Expired</b>\n"
+                    f"Account: <code>@{username}</code> returned <code>isSignedIn=False</code>.\n"
+                    f"Refresh <code>{CONFIG_FILE}</code> to resume sync.",
+                )
+                try:
+                    sys.path.insert(0, str(Path(__file__).resolve().parent))
+                    import leetcode_event_bus
+                    leetcode_event_bus.emit_event(
+                        "session_expired",
+                        username,
+                        {"reason": "isSignedIn=False"},
+                        triage_category="bug",
+                        triage_state="ready-for-human",
+                    )
+                except Exception:
+                    pass
                 sys.exit(1)
 
             is_authenticated = True
             save_refreshed_cookies(config, context.cookies("https://leetcode.com"))
             config = load_config()
+            check_session_expiry_alert(config["session"])
 
             submissions = data.get("recentAcSubmissionList") or []
             print(f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] 📋 Retrieved {len(submissions)} recent submissions for @{username}.")
@@ -359,8 +448,27 @@ def run_headless_sync():
 <b>Vault:</b> <a href="https://github.com/Amz34/leetcode-solutions">Amz34/leetcode-solutions</a>
 ✅ <b>Dynamic Dashboard Updated & Pushed</b>"""
         send_telegram(tele_alert)
+        try:
+            sys.path.insert(0, str(Path(__file__).resolve().parent))
+            import leetcode_event_bus
+            leetcode_event_bus.emit_event(
+                "submissions_synced",
+                f"{username}-{new_syncs}",
+                {"count": new_syncs, "username": username, "title": f"Synced {new_syncs} Accepted Problem(s)"},
+                triage_category="enhancement",
+                triage_state="needs-triage",
+            )
+        except Exception:
+            pass
     else:
         print(f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] ☕ Everything up to date. No new submissions.")
 
 if __name__ == "__main__":
-    run_headless_sync()
+    LOCK_FILE.parent.mkdir(parents=True, exist_ok=True)
+    with LOCK_FILE.open("w", encoding="utf-8") as lock_fh:
+        try:
+            fcntl.flock(lock_fh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            print(f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] ℹ️ Another headless_chromium_sync instance is running. Exiting cleanly.")
+            sys.exit(0)
+        run_headless_sync()

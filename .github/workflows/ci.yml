@@ -23,6 +23,23 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Run Event Bus & DLQ Unit Tests
+        run: |
+          python3 - <<'EOF'
+          import sys, tempfile
+          from pathlib import Path
+          sys.path.insert(0, "tools")
+          import test_leetcode_event_bus as t
+          t.test_event_id_is_deterministic()
+          with tempfile.TemporaryDirectory() as td:
+              t.test_emit_event_success_writes_spool_not_dlq(Path(td))
+          with tempfile.TemporaryDirectory() as td:
+              t.test_emit_event_failure_queues_dlq_fail_open(Path(td))
+          with tempfile.TemporaryDirectory() as td:
+              t.test_replay_dlq_recovers_and_quarantines_after_strike_3(Path(td))
+          print("Event bus unit tests: 4/4 PASS")
+          EOF
+
       - name: Execute Local Unit Testbench
         run: |
           echo "🧪 Running unit tests across all solved problems..."
