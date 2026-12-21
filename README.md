@@ -19,10 +19,10 @@
 
 | Category | Metric | Status |
 |:---|:---|:---|
-| **Total Solved** | **57** | <img src="https://img.shields.io/badge/LeetCode-57%20Solved-blue?style=flat-square&logo=leetcode" /> |
+| **Total Solved** | **58** | <img src="https://img.shields.io/badge/LeetCode-58%20Solved-blue?style=flat-square&logo=leetcode" /> |
 | **Easy** | **14** | <img src="https://img.shields.io/badge/Easy-14-00B8A3?style=flat-square" /> |
 | **Medium** | **31** | <img src="https://img.shields.io/badge/Medium-31-FFC01E?style=flat-square" /> |
-| **Hard** | **12** | <img src="https://img.shields.io/badge/Hard-12-FF375F?style=flat-square" /> |
+| **Hard** | **13** | <img src="https://img.shields.io/badge/Hard-13-FF375F?style=flat-square" /> |
 | **Sync Engine** | Stealth Chromium Daemon | `Operational` (2h Interval + GitHub Actions) |
 
 ---
@@ -121,6 +121,7 @@
 | 1844 | [Replace All Digits with Characters](https://leetcode.com/problems/replace-all-digits-with-characters/) | <img src="https://img.shields.io/badge/-Easy-00B8A3?style=flat-square" /> | [`Cpp`](./solutions/1844-replace-all-digits-with-characters/solution.cpp) · [`Python`](./solutions/1844-replace-all-digits-with-characters/solution.py) · [`Rust`](./solutions/1844-replace-all-digits-with-characters/solution.rs) | `Verified` |
 | 1961 | [Check If String Is a Prefix of Array](https://leetcode.com/problems/check-if-string-is-a-prefix-of-array/) | <img src="https://img.shields.io/badge/-Easy-00B8A3?style=flat-square" /> | [`Cpp`](./solutions/1961-check-if-string-is-a-prefix-of-array/solution.cpp) · [`Python`](./solutions/1961-check-if-string-is-a-prefix-of-array/solution.py) · [`Rust`](./solutions/1961-check-if-string-is-a-prefix-of-array/solution.rs) | `Verified` |
 | 1992 | [Find All Groups of Farmland](https://leetcode.com/problems/find-all-groups-of-farmland/) | <img src="https://img.shields.io/badge/-Medium-FFC01E?style=flat-square" /> | [`Cpp`](./solutions/1992-find-all-groups-of-farmland/solution.cpp) · [`Python`](./solutions/1992-find-all-groups-of-farmland/solution.py) · [`Rust`](./solutions/1992-find-all-groups-of-farmland/solution.rs) | `Verified` |
+| 2060 | [Check if an Original String Exists Given Two Encoded Strings](https://leetcode.com/problems/check-if-an-original-string-exists-given-two-encoded-strings/) | <img src="https://img.shields.io/badge/-Hard-FF375F?style=flat-square" /> | [`Cpp`](./solutions/2060-check-if-an-original-string-exists-given-two-encoded-strings/solution.cpp) · [`Python`](./solutions/2060-check-if-an-original-string-exists-given-two-encoded-strings/solution.py) · [`Rust`](./solutions/2060-check-if-an-original-string-exists-given-two-encoded-strings/solution.rs) | `Verified` |
 | 2076 | [Process Restricted Friend Requests](https://leetcode.com/problems/process-restricted-friend-requests/) | <img src="https://img.shields.io/badge/-Hard-FF375F?style=flat-square" /> | [`Cpp`](./solutions/2076-process-restricted-friend-requests/solution.cpp) · [`Python`](./solutions/2076-process-restricted-friend-requests/solution.py) · [`Rust`](./solutions/2076-process-restricted-friend-requests/solution.rs) | `Verified` |
 | 2086 | [Minimum Number of Food Buckets to Feed the Hamsters](https://leetcode.com/problems/minimum-number-of-food-buckets-to-feed-the-hamsters/) | <img src="https://img.shields.io/badge/-Medium-FFC01E?style=flat-square" /> | [`Cpp`](./solutions/2086-minimum-number-of-food-buckets-to-feed-the-hamsters/solution.cpp) · [`Python`](./solutions/2086-minimum-number-of-food-buckets-to-feed-the-hamsters/solution.py) · [`Rust`](./solutions/2086-minimum-number-of-food-buckets-to-feed-the-hamsters/solution.rs) | `Verified` |
 | 2088 | [Count Fertile Pyramids in a Land](https://leetcode.com/problems/count-fertile-pyramids-in-a-land/) | <img src="https://img.shields.io/badge/-Hard-FF375F?style=flat-square" /> | [`Cpp`](./solutions/2088-count-fertile-pyramids-in-a-land/solution.cpp) · [`Python`](./solutions/2088-count-fertile-pyramids-in-a-land/solution.py) · [`Rust`](./solutions/2088-count-fertile-pyramids-in-a-land/solution.rs) | `Verified` |
