@@ -1,0 +1,15 @@
+{
+  "question_id": "3871",
+  "frontend_id": "3545",
+  "slug": "minimum-deletions-for-at-most-k-distinct-characters",
+  "title": "Minimum Deletions for At Most K Distinct Characters",
+  "difficulty": "Easy",
+  "tags": [
+    "Hash Table",
+    "String",
+    "Greedy",
+    "Sorting",
+    "Counting"
+  ],
+  "date": "2026-12-22"
+}
