@@ -1,0 +1,13 @@
+{
+  "question_id": "2340",
+  "frontend_id": "2262",
+  "slug": "total-appeal-of-a-string",
+  "title": "Total Appeal of A String",
+  "difficulty": "Hard",
+  "tags": [
+    "Hash Table",
+    "String",
+    "Dynamic Programming"
+  ],
+  "date": "2026-12-23"
+}
