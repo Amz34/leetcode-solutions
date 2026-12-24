@@ -19,9 +19,9 @@
 
 | Category | Metric | Status |
 |:---|:---|:---|
-| **Total Solved** | **60** | <img src="https://img.shields.io/badge/LeetCode-60%20Solved-blue?style=flat-square&logo=leetcode" /> |
+| **Total Solved** | **61** | <img src="https://img.shields.io/badge/LeetCode-61%20Solved-blue?style=flat-square&logo=leetcode" /> |
 | **Easy** | **15** | <img src="https://img.shields.io/badge/Easy-15-00B8A3?style=flat-square" /> |
-| **Medium** | **31** | <img src="https://img.shields.io/badge/Medium-31-FFC01E?style=flat-square" /> |
+| **Medium** | **32** | <img src="https://img.shields.io/badge/Medium-32-FFC01E?style=flat-square" /> |
 | **Hard** | **14** | <img src="https://img.shields.io/badge/Hard-14-FF375F?style=flat-square" /> |
 | **Sync Engine** | Stealth Chromium Daemon | `Operational` (2h Interval + GitHub Actions) |
 
@@ -109,6 +109,7 @@
 | 0217 | [Contains Duplicate](https://leetcode.com/problems/contains-duplicate/) | <img src="https://img.shields.io/badge/-Easy-00B8A3?style=flat-square" /> | [`Cpp`](./solutions/0217-contains-duplicate/solution.cpp) · [`Python`](./solutions/0217-contains-duplicate/solution.py) · [`Rust`](./solutions/0217-contains-duplicate/solution.rs) | `Verified` |
 | 0238 | [Product of Array Except Self](https://leetcode.com/problems/product-of-array-except-self/) | <img src="https://img.shields.io/badge/-Medium-FFC01E?style=flat-square" /> | [`Cpp`](./solutions/0238-product-of-array-except-self/solution.cpp) · [`Python`](./solutions/0238-product-of-array-except-self/solution.py) · [`Rust`](./solutions/0238-product-of-array-except-self/solution.rs) | `Verified` |
 | 0242 | [Valid Anagram](https://leetcode.com/problems/valid-anagram/) | <img src="https://img.shields.io/badge/-Easy-00B8A3?style=flat-square" /> | [`Cpp`](./solutions/0242-valid-anagram/solution.cpp) · [`Python`](./solutions/0242-valid-anagram/solution.py) · [`Rust`](./solutions/0242-valid-anagram/solution.rs) | `Verified` |
+| 0319 | [Bulb Switcher](https://leetcode.com/problems/bulb-switcher/) | <img src="https://img.shields.io/badge/-Medium-FFC01E?style=flat-square" /> | [`Cpp`](./solutions/0319-bulb-switcher/solution.cpp) · [`Python`](./solutions/0319-bulb-switcher/solution.py) · [`Rust`](./solutions/0319-bulb-switcher/solution.rs) | `Verified` |
 | 0347 | [Top K Frequent Elements](https://leetcode.com/problems/top-k-frequent-elements/) | <img src="https://img.shields.io/badge/-Medium-FFC01E?style=flat-square" /> | [`Cpp`](./solutions/0347-top-k-frequent-elements/solution.cpp) · [`Python`](./solutions/0347-top-k-frequent-elements/solution.py) · [`Rust`](./solutions/0347-top-k-frequent-elements/solution.rs) | `Verified` |
 | 1201 | [Ugly Number III](https://leetcode.com/problems/ugly-number-iii/) | <img src="https://img.shields.io/badge/-Medium-FFC01E?style=flat-square" /> | [`Cpp`](./solutions/1201-ugly-number-iii/solution.cpp) · [`Python`](./solutions/1201-ugly-number-iii/solution.py) · [`Rust`](./solutions/1201-ugly-number-iii/solution.rs) | `Verified` |
 | 1202 | [Smallest String With Swaps](https://leetcode.com/problems/smallest-string-with-swaps/) | <img src="https://img.shields.io/badge/-Medium-FFC01E?style=flat-square" /> | [`Cpp`](./solutions/1202-smallest-string-with-swaps/solution.cpp) · [`Python`](./solutions/1202-smallest-string-with-swaps/solution.py) · [`Rust`](./solutions/1202-smallest-string-with-swaps/solution.rs) | `Verified` |
