@@ -1,0 +1,14 @@
+{
+  "question_id": "672",
+  "frontend_id": "672",
+  "slug": "bulb-switcher-ii",
+  "title": "Bulb Switcher II",
+  "difficulty": "Medium",
+  "tags": [
+    "Math",
+    "Bit Manipulation",
+    "Depth-First Search",
+    "Breadth-First Search"
+  ],
+  "date": "2026-12-25"
+}
