@@ -1,0 +1,14 @@
+{
+  "question_id": "4212",
+  "frontend_id": "3842",
+  "slug": "toggle-light-bulbs",
+  "title": "Toggle Light Bulbs",
+  "difficulty": "Easy",
+  "tags": [
+    "Array",
+    "Hash Table",
+    "Sorting",
+    "Simulation"
+  ],
+  "date": "2026-12-26"
+}
