@@ -1,0 +1,12 @@
+{
+  "question_id": "4330",
+  "frontend_id": "3964",
+  "slug": "minimum-lights-to-illuminate-a-road",
+  "title": "Minimum Lights to Illuminate a Road",
+  "difficulty": "Medium",
+  "tags": [
+    "Array",
+    "Prefix Sum"
+  ],
+  "date": "2026-12-28"
+}

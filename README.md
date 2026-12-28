@@ -19,9 +19,9 @@
 
 | Category | Metric | Status |
 |:---|:---|:---|
-| **Total Solved** | **64** | <img src="https://img.shields.io/badge/LeetCode-64%20Solved-blue?style=flat-square&logo=leetcode" /> |
+| **Total Solved** | **65** | <img src="https://img.shields.io/badge/LeetCode-65%20Solved-blue?style=flat-square&logo=leetcode" /> |
 | **Easy** | **17** | <img src="https://img.shields.io/badge/Easy-17-00B8A3?style=flat-square" /> |
-| **Medium** | **33** | <img src="https://img.shields.io/badge/Medium-33-FFC01E?style=flat-square" /> |
+| **Medium** | **34** | <img src="https://img.shields.io/badge/Medium-34-FFC01E?style=flat-square" /> |
 | **Hard** | **14** | <img src="https://img.shields.io/badge/Hard-14-FF375F?style=flat-square" /> |
 | **Sync Engine** | Stealth Chromium Daemon | `Operational` (2h Interval + GitHub Actions) |
 
@@ -159,6 +159,7 @@
 | 3934 | [Smallest Unique Subarray](https://leetcode.com/problems/smallest-unique-subarray/) | <img src="https://img.shields.io/badge/-Hard-FF375F?style=flat-square" /> | [`Cpp`](./solutions/3934-smallest-unique-subarray/solution.cpp) · [`Python`](./solutions/3934-smallest-unique-subarray/solution.py) · [`Rust`](./solutions/3934-smallest-unique-subarray/solution.rs) | `Verified` |
 | 3946 | [Maximum Number of Items From Sale I](https://leetcode.com/problems/maximum-number-of-items-from-sale-i/) | <img src="https://img.shields.io/badge/-Medium-FFC01E?style=flat-square" /> | [`Cpp`](./solutions/3946-maximum-number-of-items-from-sale-i/solution.cpp) · [`Python`](./solutions/3946-maximum-number-of-items-from-sale-i/solution.py) · [`Rust`](./solutions/3946-maximum-number-of-items-from-sale-i/solution.rs) | `Verified` |
 | 3947 | [Maximum Number of Items From Sale II](https://leetcode.com/problems/maximum-number-of-items-from-sale-ii/) | <img src="https://img.shields.io/badge/-Medium-FFC01E?style=flat-square" /> | [`Cpp`](./solutions/3947-maximum-number-of-items-from-sale-ii/solution.cpp) · [`Python`](./solutions/3947-maximum-number-of-items-from-sale-ii/solution.py) · [`Rust`](./solutions/3947-maximum-number-of-items-from-sale-ii/solution.rs) | `Verified` |
+| 3964 | [Minimum Lights to Illuminate a Road](https://leetcode.com/problems/minimum-lights-to-illuminate-a-road/) | <img src="https://img.shields.io/badge/-Medium-FFC01E?style=flat-square" /> | [`Cpp`](./solutions/3964-minimum-lights-to-illuminate-a-road/solution.cpp) · [`Python`](./solutions/3964-minimum-lights-to-illuminate-a-road/solution.py) · [`Rust`](./solutions/3964-minimum-lights-to-illuminate-a-road/solution.rs) | `Verified` |
 | 3983 | [Subsequence After One Replacement](https://leetcode.com/problems/subsequence-after-one-replacement/) | <img src="https://img.shields.io/badge/-Medium-FFC01E?style=flat-square" /> | [`Cpp`](./solutions/3983-subsequence-after-one-replacement/solution.cpp) · [`Python`](./solutions/3983-subsequence-after-one-replacement/solution.py) · [`Rust`](./solutions/3983-subsequence-after-one-replacement/solution.rs) | `Verified` |
 
 ---
