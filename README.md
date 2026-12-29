@@ -19,10 +19,10 @@
 
 | Category | Metric | Status |
 |:---|:---|:---|
-| **Total Solved** | **65** | <img src="https://img.shields.io/badge/LeetCode-65%20Solved-blue?style=flat-square&logo=leetcode" /> |
+| **Total Solved** | **66** | <img src="https://img.shields.io/badge/LeetCode-66%20Solved-blue?style=flat-square&logo=leetcode" /> |
 | **Easy** | **17** | <img src="https://img.shields.io/badge/Easy-17-00B8A3?style=flat-square" /> |
 | **Medium** | **34** | <img src="https://img.shields.io/badge/Medium-34-FFC01E?style=flat-square" /> |
-| **Hard** | **14** | <img src="https://img.shields.io/badge/Hard-14-FF375F?style=flat-square" /> |
+| **Hard** | **15** | <img src="https://img.shields.io/badge/Hard-15-FF375F?style=flat-square" /> |
 | **Sync Engine** | Stealth Chromium Daemon | `Operational` (2h Interval + GitHub Actions) |
 
 ---
@@ -146,6 +146,7 @@
 | 3411 | [Maximum Subarray With Equal Products](https://leetcode.com/problems/maximum-subarray-with-equal-products/) | <img src="https://img.shields.io/badge/-Easy-00B8A3?style=flat-square" /> | [`Cpp`](./solutions/3411-maximum-subarray-with-equal-products/solution.cpp) · [`Python`](./solutions/3411-maximum-subarray-with-equal-products/solution.py) · [`Rust`](./solutions/3411-maximum-subarray-with-equal-products/solution.rs) | `Verified` |
 | 3420 | [Count Non-Decreasing Subarrays After K Operations](https://leetcode.com/problems/count-non-decreasing-subarrays-after-k-operations/) | <img src="https://img.shields.io/badge/-Hard-FF375F?style=flat-square" /> | [`Cpp`](./solutions/3420-count-non-decreasing-subarrays-after-k-operations/solution.cpp) · [`Python`](./solutions/3420-count-non-decreasing-subarrays-after-k-operations/solution.py) · [`Rust`](./solutions/3420-count-non-decreasing-subarrays-after-k-operations/solution.rs) | `Verified` |
 | 3500 | [Minimum Cost to Divide Array Into Subarrays](https://leetcode.com/problems/minimum-cost-to-divide-array-into-subarrays/) | <img src="https://img.shields.io/badge/-Hard-FF375F?style=flat-square" /> | [`Cpp`](./solutions/3500-minimum-cost-to-divide-array-into-subarrays/solution.cpp) · [`Python`](./solutions/3500-minimum-cost-to-divide-array-into-subarrays/solution.py) · [`Rust`](./solutions/3500-minimum-cost-to-divide-array-into-subarrays/solution.rs) | `Verified` |
+| 3530 | [Maximum Profit from Valid Topological Order in DAG](https://leetcode.com/problems/maximum-profit-from-valid-topological-order-in-dag/) | <img src="https://img.shields.io/badge/-Hard-FF375F?style=flat-square" /> | [`Cpp`](./solutions/3530-maximum-profit-from-valid-topological-order-in-dag/solution.cpp) · [`Python`](./solutions/3530-maximum-profit-from-valid-topological-order-in-dag/solution.py) · [`Rust`](./solutions/3530-maximum-profit-from-valid-topological-order-in-dag/solution.rs) | `Verified` |
 | 3545 | [Minimum Deletions for At Most K Distinct Characters](https://leetcode.com/problems/minimum-deletions-for-at-most-k-distinct-characters/) | <img src="https://img.shields.io/badge/-Easy-00B8A3?style=flat-square" /> | [`Cpp`](./solutions/3545-minimum-deletions-for-at-most-k-distinct-characters/solution.cpp) · [`Python`](./solutions/3545-minimum-deletions-for-at-most-k-distinct-characters/solution.py) · [`Rust`](./solutions/3545-minimum-deletions-for-at-most-k-distinct-characters/solution.rs) | `Verified` |
 | 3561 | [Resulting String After Adjacent Removals](https://leetcode.com/problems/resulting-string-after-adjacent-removals/) | <img src="https://img.shields.io/badge/-Medium-FFC01E?style=flat-square" /> | [`Cpp`](./solutions/3561-resulting-string-after-adjacent-removals/solution.cpp) · [`Python`](./solutions/3561-resulting-string-after-adjacent-removals/solution.py) · [`Rust`](./solutions/3561-resulting-string-after-adjacent-removals/solution.rs) | `Verified` |
 | 3693 | [Climbing Stairs II](https://leetcode.com/problems/climbing-stairs-ii/) | <img src="https://img.shields.io/badge/-Medium-FFC01E?style=flat-square" /> | [`Cpp`](./solutions/3693-climbing-stairs-ii/solution.cpp) · [`Python`](./solutions/3693-climbing-stairs-ii/solution.py) · [`Rust`](./solutions/3693-climbing-stairs-ii/solution.rs) | `Verified` |

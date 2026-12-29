@@ -1,0 +1,16 @@
+{
+  "question_id": "3826",
+  "frontend_id": "3530",
+  "slug": "maximum-profit-from-valid-topological-order-in-dag",
+  "title": "Maximum Profit from Valid Topological Order in DAG",
+  "difficulty": "Hard",
+  "tags": [
+    "Array",
+    "Dynamic Programming",
+    "Bit Manipulation",
+    "Graph Theory",
+    "Topological Sort",
+    "Bitmask"
+  ],
+  "date": "2026-12-29"
+}
