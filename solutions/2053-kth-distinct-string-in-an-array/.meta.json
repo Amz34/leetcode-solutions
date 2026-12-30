@@ -1,0 +1,14 @@
+{
+  "question_id": "2163",
+  "frontend_id": "2053",
+  "slug": "kth-distinct-string-in-an-array",
+  "title": "Kth Distinct String in an Array",
+  "difficulty": "Easy",
+  "tags": [
+    "Array",
+    "Hash Table",
+    "String",
+    "Counting"
+  ],
+  "date": "2026-12-30"
+}
