@@ -12,6 +12,8 @@ Author: Amz34 / Antigravity
 import base64
 import fcntl
 import os
+import shutil
+import signal
 import sys
 import json
 import time
@@ -171,8 +173,71 @@ def save_refreshed_cookies(config: dict, cookies: list[dict]) -> None:
             )
 
 
+def get_mem_available_mb() -> int:
+    try:
+        with open("/proc/meminfo", "r", encoding="utf-8") as f:
+            for line in f:
+                if line.startswith("MemAvailable:"):
+                    return int(line.split()[1]) // 1024
+    except Exception:
+        pass
+    return 9999
+
+
+def check_host_resources(min_mem_mb: int = 500, max_load_1m: float = 15.0) -> None:
+    """Pre-launch RAM/load guard; MUST exit non-zero on abort so failures are never masked as OK."""
+    mem_mb = get_mem_available_mb()
+    load_1m = os.getloadavg()[0]
+    if mem_mb < min_mem_mb or load_1m > max_load_1m:
+        print(
+            f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] ❌ Aborting Chromium sync under host pressure "
+            f"(MemAvailable={mem_mb}MB < {min_mem_mb}MB or load_1m={load_1m:.2f} > {max_load_1m})."
+        )
+        sys.exit(1)
+
+
+def _reap_orphaned_chrome_profiles(new_profile_names: set[str], parent_pid: int) -> None:
+    """Kill orphaned Chrome processes tied to newly-created temp profiles and remove those dirs."""
+    try:
+        for entry in os.scandir("/proc"):
+            if not entry.name.isdigit():
+                continue
+            pid = int(entry.name)
+            if pid == parent_pid:
+                continue
+            try:
+                cmdline_raw = Path(entry.path, "cmdline").read_bytes()
+                cmdline = cmdline_raw.replace(b"\x00", b" ").decode("utf-8", "ignore")
+            except OSError:
+                continue
+            if "chrome" not in cmdline:
+                continue
+            matched_profile = any(name in cmdline for name in new_profile_names)
+            is_direct_child = False
+            if not matched_profile:
+                try:
+                    stat_txt = Path(entry.path, "stat").read_text(encoding="utf-8", errors="ignore")
+                    rparen = stat_txt.rfind(")")
+                    if rparen != -1:
+                        ppid = int(stat_txt[rparen + 2 :].split()[1])
+                        is_direct_child = ppid == parent_pid
+                except Exception:
+                    pass
+            if matched_profile or is_direct_child:
+                try:
+                    os.kill(pid, signal.SIGKILL)
+                except OSError:
+                    pass
+    except OSError:
+        pass
+
+    for name in new_profile_names:
+        shutil.rmtree(Path("/tmp") / name, ignore_errors=True)
+
+
 def run_headless_sync():
     print(f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] 🚀 Starting Headless Chromium Sync...")
+    check_host_resources()
     config = load_config()
     session = config["session"]
     csrf = config["csrf_token"]
@@ -181,22 +246,28 @@ def run_headless_sync():
     from patchright.sync_api import sync_playwright
 
     new_syncs = 0
-    launch_env = {k: v for k, v in os.environ.items() if k != "DBUS_SESSION_BUS_ADDRESS"}
+    launch_env = os.environ.copy()
+    launch_env["DBUS_SESSION_BUS_ADDRESS"] = "/dev/null"
+    pre_profiles = {p.name for p in Path("/tmp").glob("playwright_chromiumdev_profile-*")}
     with sync_playwright() as p:
-        browser = p.chromium.launch(
-            headless=True,
-            executable_path=CHROME_PATH,
-            env=launch_env,
-            args=[
-                "--no-sandbox",
-                "--disable-gpu",
-                "--disable-dev-shm-usage",
-                "--disable-blink-features=AutomationControlled"
-            ]
-        )
+        browser = None
         context = None
         is_authenticated = False
         try:
+            browser = p.chromium.launch(
+                headless=True,
+                executable_path=CHROME_PATH,
+                env=launch_env,
+                timeout=60000,
+                args=[
+                    "--no-sandbox",
+                    "--disable-gpu",
+                    "--disable-features=Vulkan",
+                    "--disable-software-rasterizer",
+                    "--disable-dev-shm-usage",
+                    "--disable-blink-features=AutomationControlled"
+                ]
+            )
             context = browser.new_context(
                 viewport={"width": 1280, "height": 800}
             )
@@ -424,7 +495,15 @@ def run_headless_sync():
                     save_refreshed_cookies(config, context.cookies("https://leetcode.com"))
                 except Exception:
                     pass
-            browser.close()
+            if browser is not None:
+                try:
+                    browser.close()
+                except Exception:
+                    pass
+            post_profiles = {p.name for p in Path("/tmp").glob("playwright_chromiumdev_profile-*")}
+            new_profiles = post_profiles - pre_profiles
+            if new_profiles or browser is None:
+                _reap_orphaned_chrome_profiles(new_profiles, os.getpid())
 
     if new_syncs > 0:
         print(f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] 💾 Committing & pushing {new_syncs} updates to GitHub...")

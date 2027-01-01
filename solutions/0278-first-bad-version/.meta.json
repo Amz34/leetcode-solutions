@@ -1,0 +1,12 @@
+{
+  "question_id": "278",
+  "frontend_id": "278",
+  "slug": "first-bad-version",
+  "title": "First Bad Version",
+  "difficulty": "Easy",
+  "tags": [
+    "Binary Search",
+    "Interactive"
+  ],
+  "date": "2027-01-01"
+}
