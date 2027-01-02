@@ -1,0 +1,12 @@
+{
+  "question_id": "1904",
+  "frontend_id": "1796",
+  "slug": "second-largest-digit-in-a-string",
+  "title": "Second Largest Digit in a String",
+  "difficulty": "Easy",
+  "tags": [
+    "Hash Table",
+    "String"
+  ],
+  "date": "2027-01-02"
+}

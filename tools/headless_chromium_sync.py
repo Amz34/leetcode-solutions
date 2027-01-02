@@ -235,13 +235,83 @@ def _reap_orphaned_chrome_profiles(new_profile_names: set[str], parent_pid: int)
         shutil.rmtree(Path("/tmp") / name, ignore_errors=True)
 
 
-def run_headless_sync():
-    print(f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] 🚀 Starting Headless Chromium Sync...")
-    check_host_resources()
+def _set_auth_state(status: str) -> None:
+    try:
+        state = {}
+        if ALERT_STATE_FILE.exists():
+            state = json.loads(ALERT_STATE_FILE.read_text(encoding="utf-8"))
+        if state.get("auth_status") == status:
+            return
+        state["auth_status"] = status
+        state["auth_updated_ts"] = time.time()
+        ALERT_STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
+        tmp = ALERT_STATE_FILE.with_suffix(".tmp")
+        tmp.write_text(json.dumps(state, indent=2), encoding="utf-8")
+        tmp.replace(ALERT_STATE_FILE)
+    except Exception:
+        pass
+
+
+def _preflight_session_status(config: dict) -> bool | None:
+    """Fast stdlib GraphQL auth probe (<1s) before spawning 250MB Patchright Chrome.
+
+    Returns True if signed in, False if LeetCode HTTP 200 reports isSignedIn=False,
+    or None if Cloudflare/network requires full stealth browser fallback.
+    """
+    import urllib.request
+    q = json.dumps({"query": "query { userStatus { isSignedIn username } }"}).encode("utf-8")
+    cookie = f"LEETCODE_SESSION={config.get('session', '')}; csrftoken={config.get('csrf_token', '')}"
+    req = urllib.request.Request(
+        "https://leetcode.com/graphql",
+        data=q,
+        headers={
+            "Content-Type": "application/json",
+            "Cookie": cookie,
+            "x-csrftoken": config.get("csrf_token", ""),
+            "Referer": "https://leetcode.com",
+            "User-Agent": "Mozilla/5.0 (X11; Linux aarch64) AppleWebKit/537.36",
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            if resp.status != 200:
+                return None
+            payload = json.loads(resp.read().decode("utf-8", errors="replace"))
+            user_status = (payload.get("data") or {}).get("userStatus")
+            if isinstance(user_status, dict) and "isSignedIn" in user_status:
+                return bool(user_status["isSignedIn"])
+    except Exception:
+        return None
+    return None
+
+
+def run_headless_sync(dry_run: bool = False):
+    print(f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] 🚀 Starting Headless Chromium Sync{' (dry-run)' if dry_run else ''}...")
     config = load_config()
     session = config["session"]
     csrf = config["csrf_token"]
     username = config.get("username", "amz34")
+
+    preflight_signed_in = _preflight_session_status(config)
+    if dry_run:
+        print(json.dumps({"ok": True, "dry_run": True, "username": username, "preflight_signed_in": preflight_signed_in}))
+        return
+    if preflight_signed_in is False:
+        _set_auth_state("EXPIRED")
+        print(
+            f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] ⚠️ [AUTH-HOLD] LeetCode session revoked server-side "
+            f"(isSignedIn=False on fast GraphQL probe). Skipping 250MB Chrome launch; refresh {CONFIG_FILE}."
+        )
+        _send_dedup_alert(
+            "session_expired",
+            f"🟡 <b>LeetCode Session Needs Refresh (Auth Hold)</b>\n"
+            f"Account: <code>@{username}</code> returned <code>isSignedIn=False</code>.\n"
+            f"Browser spawn skipped cleanly (24h dedup). Refresh <code>{CONFIG_FILE}</code> to resume sync.",
+        )
+        return
+
+    check_host_resources()
 
     from patchright.sync_api import sync_playwright
 
@@ -349,6 +419,7 @@ def run_headless_sync():
                 sys.exit(1)
 
             is_authenticated = True
+            _set_auth_state("OK")
             save_refreshed_cookies(config, context.cookies("https://leetcode.com"))
             config = load_config()
             check_session_expiry_alert(config["session"])
@@ -543,6 +614,9 @@ def run_headless_sync():
         print(f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] ☕ Everything up to date. No new submissions.")
 
 if __name__ == "__main__":
+    if "--dry-run" in sys.argv:
+        run_headless_sync(dry_run=True)
+        sys.exit(0)
     LOCK_FILE.parent.mkdir(parents=True, exist_ok=True)
     with LOCK_FILE.open("w", encoding="utf-8") as lock_fh:
         try:
